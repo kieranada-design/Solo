@@ -1,0 +1,58 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+
+public class PlayerMove : MonoBehaviour
+{
+    public float moveSpeed = 10; //Sets the speed of movement 
+    public GameObject projectile;
+    Vector3 direction;
+
+    void Update()//Calls Move, FollowMouse and Shoot so that they can be updated every frame
+    {
+        Move(); 
+        FollowMouse();
+        Shoot();
+    }
+
+
+    void Move()
+    {
+        Vector3 movement = Vector3.zero; //I create a new Vector3 to store values based on which keys are bing pressed
+        
+        if (Input.GetKey(KeyCode.D)){
+            movement.x += 1;
+        }
+        if (Input.GetKey(KeyCode.A))
+        {
+            movement.x += -1;
+        }
+        if (Input.GetKey(KeyCode.W))
+        {
+            movement.y += 1 ;
+        }
+        if (Input.GetKey(KeyCode.S))
+        {
+            movement.y += -1;
+               
+        }
+        movement = movement.normalized; //I then normalize the value so that diagonal speed isnt quicker
+        transform.position += movement * moveSpeed * Time.deltaTime; //I add the movement to the position of the player value then multiply it by the movement speed and Time.deltatime 
+    }                                                                //so that i can apply the movement speed and make it so its independent of frames
+    void FollowMouse()
+    {
+        Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition); //In these lines i gather the mouses position using the built in ScreenToWorldPoint function and store it into a Vector3
+        mousePosition.z = transform.position.z;                                      //This line ensures the mouses position and the players position has the same Z coordinate to rid of any unwanted depth difference                                 
+        direction = mousePosition - transform.position;                      //I then assign the direction variable to the calculation of the direction between the mouse and the player.
+        float angle = Vector3.SignedAngle(Vector3.up, direction,Vector3.forward);    // Next up i create a float called angle which takes in yet another Vector3, This time using the built in SignedAngle func which Takes in the starting facing roation, The way i want it to face and the axis of which the rotation occurs    
+        transform.rotation = Quaternion.Euler(0,0,angle);                            //The final line here makes it so the player is rotated towards where i want it to be using Quaternion.Euler
+    }
+    void Shoot()
+    {
+        if (Input.GetMouseButtonDown(0)) 
+        {                                
+            GameObject shotProj;         //I create a new GameObject to hold the shot Projectile
+            shotProj = Instantiate(projectile,transform.position,transform.rotation); //In this function i assign the shotProj variable to the instantiate function which uses the players position and the players rotation to know where and what way to shoot
+            shotProj.GetComponent<Projectile>().direction = direction;//I then make a reference to my projectile script and assign its direction to that of the players direction                            
+        }
+    }
+}
