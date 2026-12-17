@@ -7,6 +7,7 @@ public class Asteroid : MonoBehaviour
     Rigidbody2D rb;         //This is a reference to a Rigidbody2D of the asteroid object
     float rotateSpeed;     //This is a float to hold the rotation speed
     public Vector3 asteroidDir;
+    public bool isAsteroidLarge;
 
 
     void Start()
@@ -17,7 +18,7 @@ public class Asteroid : MonoBehaviour
         rb.linearVelocity = movementDir * asteroidSpeed; //Giving it a linear velocity based on its random direction and speed
         rotateSpeed = Random.Range(-50f, 50f); //I then set the rotation speed to 2 random values(One negative and one positive so that it can be anticlockwise or clockwise)
         rb.angularVelocity = rotateSpeed; //I now set the angularvelocity of the rigidbody to that of the randomly generated rotation speed 
-        Destroy(gameObject, 10); //Destroys the GameObject after 10 seconds
+        Destroy(gameObject, 10); //Destroys the GameObject after 10 seconds(If the player hasnt shot it)
     }
 
 }

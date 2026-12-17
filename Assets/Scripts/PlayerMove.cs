@@ -47,6 +47,13 @@ public class PlayerMove : MonoBehaviour
         float angle = Vector3.SignedAngle(Vector3.up, direction,Vector3.forward);    // Next up i create a float called angle which takes in yet another Vector3, This time using the built in SignedAngle func which Takes in the starting facing roation, The way i want it to face and the axis of which the rotation occurs    
         transform.rotation = Quaternion.Euler(0,0,angle);                            //The final line here makes it so the player is rotated towards where i want it to be using Quaternion.Euler
     }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.tag == "Asteroid")
+        {
+            Destroy(gameObject);
+        }
+    }
     void Shoot()
     {
         if (Input.GetMouseButtonDown(0)) 

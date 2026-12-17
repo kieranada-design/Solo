@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 56938558}
   - component: {fileID: 56938557}
   - component: {fileID: 56938559}
+  - component: {fileID: 56938560}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -226,6 +227,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   moveSpeed: 5
   projectile: {fileID: 7419861836772037080, guid: 45888d01d7c847c4a99037eb5fde291d, type: 3}
+--- !u!58 &56938560
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56938556}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.0032517007, y: -0.0030201252}
+  m_Radius: 0.2824496
 --- !u!1 &453386775
 GameObject:
   m_ObjectHideFlags: 0

@@ -29,8 +29,8 @@ Transform:
   m_GameObject: {fileID: 1226395097492005431}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.0925, y: -2.2506, z: 0}
-  m_LocalScale: {x: 0.38577536, y: 0.35377023, z: 1}
+  m_LocalPosition: {x: 4.3313, y: -2.045, z: 0}
+  m_LocalScale: {x: 0.5398154, y: 0.49655187, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -172,3 +172,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   asteroidSpeed: 3
   asteroidDir: {x: 0, y: 0, z: 0}
+  isAsteroidLarge: 1
