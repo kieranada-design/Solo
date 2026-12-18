@@ -4,8 +4,9 @@ using UnityEngine.Rendering;
 public class PlayerMove : MonoBehaviour
 {
     public float moveSpeed = 10; //Sets the speed of movement 
-    public GameObject projectile;
-    Vector3 direction;
+    public GameObject projectile; //Variable to hold the projectile prefab
+    Vector3 direction;  //A vector3 to hold the players direction
+    public GameObject explosion; //A game object to hold the expolsion animation prefab
 
     void Update()//Calls Move, FollowMouse and Shoot so that they can be updated every frame
     {
@@ -19,7 +20,8 @@ public class PlayerMove : MonoBehaviour
     {
         Vector3 movement = Vector3.zero; //I create a new Vector3 to store values based on which keys are bing pressed
         
-        if (Input.GetKey(KeyCode.D)){
+        if (Input.GetKey(KeyCode.D)) 
+        {
             movement.x += 1;
         }
         if (Input.GetKey(KeyCode.A))
@@ -47,11 +49,12 @@ public class PlayerMove : MonoBehaviour
         float angle = Vector3.SignedAngle(Vector3.up, direction,Vector3.forward);    // Next up i create a float called angle which takes in yet another Vector3, This time using the built in SignedAngle func which Takes in the starting facing roation, The way i want it to face and the axis of which the rotation occurs    
         transform.rotation = Quaternion.Euler(0,0,angle);                            //The final line here makes it so the player is rotated towards where i want it to be using Quaternion.Euler
     }
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
+    private void OnCollisionEnter2D(Collision2D collision) //I use a OnCollisionEnter2D function to check if the player has collided with an object tagged Asteroid
+    {                                                      //If it has it will destroy the player object and instatiate the explosion animation using the players position and rotation
         if(collision.gameObject.tag == "Asteroid")
         {
             Destroy(gameObject);
+            Instantiate(explosion,transform.position,transform.rotation);
         }
     }
     void Shoot()

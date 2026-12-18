@@ -43,7 +43,7 @@ public class AsteroidSpawner : MonoBehaviour
                 spawnPos = new Vector2(Random.Range(1f,1f),Random.Range(0f,1f)); //Becuase theres only one possible number it can be if the others are true i dont need to give it a value,
                                                                                  //This is for the right side and sets the random X to 1-1 and the random Y to 0-1
             }
-                GameObject activeAsteroid; //I now set a gameObject to hold the asteroid that will spawn
+            GameObject activeAsteroid; //I now set a gameObject to hold the asteroid that will spawn
             spawnWorldPos = Camera.main.ViewportToWorldPoint(new Vector3(spawnPos.x,spawnPos.y,10f)); //I now convert the spawnWorldPos variable to the spawnPos X and Y coordinates that has been passed in to the Viewport(Which converts the viewport coordinates into world coordinates) while changine the Z coordinate to 10 so its visible
             randomTarget = centreCam + new Vector3(Random.Range(-5f, 5f),Random.Range(-5f, 5f), 0); //randomTarget is set to centreCam plus a new Vector3 with random ranges for its X and Y coordinate, so it will take the centre and add a random amount to it therefor getting the position it wants to travel to
             asteroidDir = randomTarget - spawnWorldPos; //In this line i calculate the direction the asteroid needs to go by subtracting the randomTarget variable by the spawnWorldPos variable and assigning it the respective variable
