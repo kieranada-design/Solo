@@ -4,8 +4,8 @@ public class AsteroidSpawner : MonoBehaviour
 {
     public GameObject asteroid;  //I make it so we can assign the Asteroid prefab to the spawner in the inspector
     public float spawnDelay = 2; //I then make a spawnDelay float and set it to 2
-    public float nextSpawn = 2; //Same as SpawnDelay
-    public float levelTwoTimer = 20;  //This is how long the game will run before starting level 2
+    public float nextSpawn; //A variable to hold the next spawn
+    public float levelTwoTimer;  //This is how long the game will run before starting level 2
     public bool isLevelTwo = false;  //This is to tell the script that level is false or not
     Vector2 spawnPos; //I then create a Vector2 for spawnPosition
     int randomEdge;  //A integer for the random edge
@@ -16,7 +16,8 @@ public class AsteroidSpawner : MonoBehaviour
 
     void Start()
     {
-        nextSpawn = 2; //We set this variable to 2 in start
+        nextSpawn = Time.time + spawnDelay;//Sets the next spawn time to the current game time plus the spawn delay
+        levelTwoTimer = Time.time + 20;//Sets the Leveltwotimer to the current game time plus 20
         centreCam = Camera.main.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 1f)); //Assign the centreCam variable using the ViewportToWorldPoint function that holds a Vector3 that has the values for the direct centre of the camera
     }
 
