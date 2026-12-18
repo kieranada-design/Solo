@@ -5,6 +5,8 @@ public class AsteroidSpawner : MonoBehaviour
     public GameObject asteroid;  //I make it so we can assign the Asteroid prefab to the spawner in the inspector
     public float spawnDelay = 2; //I then make a spawnDelay float and set it to 2
     public float nextSpawn = 2; //Same as SpawnDelay
+    public float levelTwoTimer = 20;  //This is how long the game will run before starting level 2
+    public bool isLevelTwo = false;  //This is to tell the script that level is false or not
     Vector2 spawnPos; //I then create a Vector2 for spawnPosition
     int randomEdge;  //A integer for the random edge
     Vector3 centreCam; //This Vector3 will tell us where the centre of the camera is 
@@ -21,10 +23,17 @@ public class AsteroidSpawner : MonoBehaviour
     
     void Update()
     {
+        if(Time.time >= levelTwoTimer && isLevelTwo == false) //Here we check to see if the time passed in game is greater than the timer and if level two is false
+        {
+            spawnDelay = 1;    //If both of the if conditions are met it will now chnage the spawn delay for the asteroid to only 1 second and make isLevelTwo true so it dont repeat after 20 more seconds
+            isLevelTwo = true;
+        }
+        
+        
         if(Time.time >= nextSpawn) //I now use this If statement to check if the time passed in game is equal to or more than the nextSpawn variable(Becuase its set to 2 the first 2 seconds in game nothing happens)
         {
-            nextSpawn = nextSpawn + spawnDelay;//I now add the spawnDelay variable to the nextSpawn variable so that another 2 seconds can pass before the if statement runs again
-            randomEdge = Random.Range(0,4); // Randomly chooses which edge of the camera the asteroid will spawn from
+            nextSpawn = nextSpawn + spawnDelay;//Adds the spawn delay to the next spawn time
+            randomEdge = Random.Range(0,4); //Randomly chooses which edge of the camera the asteroid will spawn from
             if (randomEdge == 0) 
             {
                 spawnPos = new Vector2(Random.Range(0f,1f), Random.Range(0f,0f));//If the randomEdge variable is 0 i want to make it come from the bottom so i set spawnPos to a random range of 0-1 on the X coordinate

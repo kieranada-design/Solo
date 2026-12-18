@@ -7,6 +7,8 @@ public class PlayerMove : MonoBehaviour
     public GameObject projectile; //Variable to hold the projectile prefab
     Vector3 direction;  //A vector3 to hold the players direction
     public GameObject explosion; //A game object to hold the expolsion animation prefab
+    public AudioSource exploSound; //Reference to the source of the explosion audio
+    public AudioClip exploClip; //The clip of the explosion sound
 
     void Update()//Calls Move, FollowMouse and Shoot so that they can be updated every frame
     {
@@ -53,8 +55,9 @@ public class PlayerMove : MonoBehaviour
     {                                                      //If it has it will destroy the player object and instatiate the explosion animation using the players position and rotation
         if(collision.gameObject.tag == "Asteroid")
         {
-            Destroy(gameObject);
+            exploSound.PlayOneShot(exploClip);//this line will make the explosion source play the explosion clip
             Instantiate(explosion,transform.position,transform.rotation);
+            Destroy(gameObject);
         }
     }
     void Shoot()
@@ -62,7 +65,7 @@ public class PlayerMove : MonoBehaviour
         if (Input.GetMouseButtonDown(0)) 
         {                                
             GameObject shotProj;         //I create a new variable to hold the shot Projectile
-            Vector3 shootingPoint = transform.position + transform.up * 0.7f; //Here im calculating the shooting point by gathering the position, adding the facing dorection to it and giving it a custom offset
+            Vector3 shootingPoint = transform.position + transform.up * 1.2f; //Here im calculating the shooting point by gathering the position, adding the facing dorection to it and giving it a custom offset
             shotProj = Instantiate(projectile,shootingPoint,transform.rotation); //In this function i assign the shotProj variable to the instantiate function which uses the shooting point variable i made in the previous line and the players rotation to know where and what way to shoot
             shotProj.GetComponent<Projectile>().direction = direction;//I then make a reference to my projectile script and assign its direction to that of the players direction                            
         }
